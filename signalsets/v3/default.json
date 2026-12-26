@@ -16,9 +16,29 @@
   "signals": [
     {"id": "EUP_ODO", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
   ]},
+{ "hdr": "714", "rax": "77E", "dbg": true, "cmd": {"22": "2260"}, "freq": 3600,
+  "signals": [
+    {"id": "EUP_SERVICE_KM", "path": "Trips", "fmt": { "len": 16, "max": 65535, "nullmin": 0, "unit": "kilometers" }, "name": "Distance to service"}
+  ]},
+{ "hdr": "714", "rax": "77E", "dbg": true, "cmd": {"22": "2261"}, "freq": 3600,
+  "signals": [
+    {"id": "EUP_SERVICE_DAYS", "path": "Trips", "fmt": { "len": 16, "max": 65535, "nullmin": 0, "unit": "scalar" }, "name": "Time to service in days"}
+  ]},
 { "hdr": "714", "rax": "77E", "dbg": true, "cmd": {"22": "22E0"}, "freq": 1,
   "signals": [
     {"id": "EUP_RANGE_DSP", "path": "Trips", "fmt": { "len": 16, "max": 65535, "nullmax": 65535, "unit": "kilometers" }, "name": "Range remaining, displayed", "suggestedMetric": "electricRange"}
+  ]},
+{ "hdr": "714", "rax": "77E", "dbg": true, "cmd": {"22": "22E1"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_RANGE_CALC", "path": "Trips", "fmt": { "len": 16, "max": 65535, "nullmax": 65535, "unit": "kilometers" }, "name": "Range remaining, calculated"}
+  ]},
+{ "hdr": "714", "rax": "77E", "dbg": true, "cmd": {"22": "22E3"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_RANGE_CONS", "path": "Trips", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "kilowattHoursPer100Kilometers" }, "name": "Consumption for range calculation"}
+  ]},
+{ "hdr": "714", "rax": "77E", "dbg": true, "cmd": {"22": "22E4"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_RANGE_ENERGY", "path": "Trips", "fmt": { "len": 16, "max": 51.1, "div": 10, "nullmax": 51.1, "unit": "kilowattHours" }, "name": "Energy estimate for remaining range"}
   ]},
 { "hdr": "715", "rax": "77F", "fcm1": true, "dbg": true, "cmd": {"22": "2353"}, "freq": 3600,
   "signals": [
@@ -99,6 +119,56 @@
 { "hdr": "744", "dbg": true, "cmd": {"22": "4238"}, "freq": 30,
   "signals": [
     {"id": "EUP_CHG_HV_I_SET", "path": "Battery", "fmt": {"bix": 8, "len": 8, "max": 63.749, "div": 4, "unit": "amps" }, "name": "Charger output current setpoint"}
+  ]},
+{ "hdr": "744", "rax": "7AE", "dbg": true, "cmd": {"22": "15E2"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_CHG_COOL_T", "path": "Battery", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Charger coolant temperature"}
+  ]},
+{ "hdr": "744", "rax": "7AE", "dbg": true, "cmd": {"22": "41F8"}, "freq": 60, "filter": { "from": 2020 },
+  "signals": [
+    {"id": "EUP_OBC_DC_V_1", "path": "Battery", "fmt": {           "len": 16, "max": 65535, "unit": "volts" }, "name": "Charger DC output voltage, channel 1"},
+    {"id": "EUP_OBC_DC_V_2", "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 65535, "unit": "volts" }, "name": "Charger DC output voltage, channel 2"}
+  ]},
+{ "hdr": "744", "rax": "7AE", "dbg": true, "cmd": {"22": "41F9"}, "freq": 60, "filter": { "from": 2020 },
+  "signals": [
+    {"id": "EUP_OBC_DC_I_1", "path": "Battery", "fmt": {           "len": 16, "max": 102.6, "min": -102, "div": 5, "add": -102, "nullmax": 102.6, "unit": "amps" }, "name": "Charger DC output current, channel 1"},
+    {"id": "EUP_OBC_DC_I_2", "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 102.6, "min": -102, "div": 5, "add": -102, "nullmax": 102.6, "unit": "amps" }, "name": "Charger DC output current, channel 2"}
+  ]},
+{ "hdr": "744", "rax": "7AE", "dbg": true, "cmd": {"22": "41FB"}, "freq": 60, "filter": { "from": 2020 },
+  "signals": [
+    {"id": "EUP_OBC_AC_I_1", "path": "Battery", "fmt": {          "len": 8, "max": 25.5, "div": 10, "nullmax": 25.5, "unit": "amps" }, "name": "Charger AC input current, channel 1"},
+    {"id": "EUP_OBC_AC_I_2", "path": "Battery", "fmt": {"bix": 8, "len": 8, "max": 25.5, "div": 10, "nullmax": 25.5, "unit": "amps" }, "name": "Charger AC input current, channel 2"}
+  ]},
+{ "hdr": "744", "rax": "7AE", "dbg": true, "cmd": {"22": "41FC"}, "freq": 60, "filter": { "from": 2020 },
+  "signals": [
+    {"id": "EUP_OBC_AC_V_1", "path": "Battery", "fmt": {           "len": 16, "max": 511, "nullmax": 511, "unit": "volts" }, "name": "Charger AC input voltage, channel 1"},
+    {"id": "EUP_OBC_AC_V_2", "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 511, "nullmax": 511, "unit": "volts" }, "name": "Charger AC input voltage, channel 2"}
+  ]},
+{ "hdr": "765", "rax": "7CF", "dbg": true, "cmd": {"22": "1DD0"}, "freq": 60,
+  "signals": [
+    {"id": "EUP_CHG_MGR_SOC", "path": "Battery", "fmt": { "len": 8, "max": 127.5, "div": 2, "nullmax": 100.5, "unit": "percent" }, "name": "Charge level, charge manager"}
+  ]},
+{ "hdr": "765", "rax": "7CF", "dbg": true, "cmd": {"22": "1DD1"}, "freq": 300,
+  "signals": [
+    {"id": "EUP_CHG_SOC_MIN", "path": "Battery", "fmt": {          "len": 8, "max": 255, "nullmax": 101, "unit": "percent" }, "name": "Scheduled charge limit, lower"},
+    {"id": "EUP_CHG_SOC_MAX", "path": "Battery", "fmt": {"bix": 8, "len": 8, "max": 255, "nullmax": 101, "unit": "percent" }, "name": "Scheduled charge limit, upper"}
+  ]},
+{ "hdr": "765", "rax": "7CF", "dbg": true, "cmd": {"22": "1DD4"}, "freq": 300,
+  "signals": [
+    {"id": "EUP_CHG_TIMER_DEF", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Charge schedule configured, raw flag"}
+  ]},
+{ "hdr": "765", "rax": "7CF", "dbg": true, "cmd": {"22": "1DD6"}, "freq": 60,
+  "signals": [
+    {"id": "EUP_CHG_MODE",       "path": "Battery", "fmt": {          "len": 8, "max": 255, "unit": "scalar" }, "name": "HV charge mode code"},
+    {"id": "EUP_CHG_TIMER_MODE", "path": "Battery", "fmt": {"bix": 8, "len": 8, "max": 255, "unit": "scalar" }, "name": "Charge timer mode, raw flag"}
+  ]},
+{ "hdr": "765", "rax": "7CF", "dbg": true, "cmd": {"22": "1DE4"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_CHG_TIME_LEFT", "path": "Battery", "fmt": { "len": 8, "max": 635, "mul": 5, "nullmax": 635, "unit": "minutes" }, "name": "Estimated charging time remaining"}
+  ]},
+{ "hdr": "765", "rax": "7CF", "dbg": true, "cmd": {"22": "1DED"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_LV_AUTO_CHG", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Low voltage automatic charging mode code"}
   ]},
 { "hdr": "7E0", "dbg": true, "cmd": {"22": "1017"}, "freq": 1,
   "signals": [
@@ -196,9 +266,101 @@
   "signals": [
     {"id": "EUP_HVBAT_REMAINING", "path": "Battery", "fmt": { "len": 8, "max": 100, "div": 2.55, "unit": "percent" }, "name": "HV battery remaining charge"}
   ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1116"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_INV_T", "path": "Battery", "fmt": { "len": 16, "max": 6280.4, "min": -273.1, "div": 10, "add": -273.1, "unit": "celsius" }, "name": "Inverter temperature"}
+  ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1164"}, "freq": 1,
   "signals": [
     {"id": "EUP_HVBAT_SOC_DISP", "path": "Battery", "fmt": { "len": 16, "max": 100, "div": 100, "unit": "percent" }, "name": "HV battery charge, displayed", "suggestedMetric": "stateOfCharge"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1167"}, "freq": 60,
+  "signals": [
+    {"id": "EUP_BATT_CHG_I", "path": "Battery", "fmt": { "len": 16, "max": 511.984375, "min": -512, "div": 64, "sign": true, "unit": "amps" }, "name": "Battery charge current, motor electronics"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1169"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_HVBAT_COOL_T", "path": "Battery", "fmt": { "len": 16, "max": 6280.4, "min": -273.1, "div": 10, "add": -273.1, "unit": "celsius" }, "name": "HV battery cooling temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "116A"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_HVBAT_INLET_AIR_T", "path": "Battery", "fmt": { "len": 16, "max": 6280.4, "min": -273.1, "div": 10, "add": -273.1, "unit": "celsius" }, "name": "HV battery inlet air temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "116B"}, "freq": 60,
+  "signals": [
+    {"id": "EUP_BATT_PACK_V", "path": "Battery", "fmt": { "len": 16, "max": 2047.96875, "div": 32, "unit": "volts" }, "name": "Battery voltage, motor electronics"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "116F"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_DCDC_T", "path": "Battery", "fmt": { "len": 16, "max": 6280.4, "min": -273.1, "div": 10, "add": -273.1, "unit": "celsius" }, "name": "DC to DC converter temperature, motor electronics"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "12B0"}, "freq": 20,
+  "signals": [
+    {"id": "EUP_LONG_ACCEL", "path": "Movement", "fmt": { "len": 16, "max": 32.767, "min": -32.768, "div": 1000, "sign": true, "unit": "metersPerSecondSquared" }, "name": "Longitudinal acceleration"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "148B"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_DCDC_IN_PWR", "path": "Battery", "fmt": { "len": 16, "max": 262140, "mul": 4, "unit": "watts" }, "name": "DC to DC converter input power"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "14CB"}, "freq": 20, "filter": { "from": 2020 },
+  "signals": [
+    {"id": "EUP_DRIVE_DIR", "path": "Drivetrain", "fmt": { "len": 8, "max": 127, "min": -128, "sign": true, "unit": "scalar" }, "name": "Drive direction code"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "14D9"}, "freq": 60,
+  "signals": [
+    {"id": "EUP_DRIVE_STATE", "path": "Drivetrain", "fmt": { "len": 8, "max": 255, "nullmax": 255, "unit": "scalar" }, "name": "Drive system state code"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1505"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_DISCHG_I_MAX", "path": "Battery", "fmt": { "len": 16, "max": 2047.96875, "div": 32, "unit": "amps" }, "name": "Maximum discharge current"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "150A"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_BATT_V_MAX", "path": "Battery", "fmt": { "len": 16, "max": 2047.96875, "div": 32, "unit": "volts" }, "name": "HV battery voltage, upper limit"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "150B"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_BATT_V_MIN", "path": "Battery", "fmt": { "len": 16, "max": 2047.96875, "div": 32, "unit": "volts" }, "name": "HV battery voltage, lower limit"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1603"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_COMPRESSOR_I", "path": "Climate", "fmt": { "len": 16, "max": 2047.96875, "div": 32, "unit": "amps" }, "name": "Compressor load current"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1607"}, "freq": 60,
+  "signals": [
+    {"id": "EUP_CHG_I_TARGET", "path": "Battery", "fmt": { "len": 16, "max": 1023.96875, "min": -1024, "div": 32, "sign": true, "unit": "amps" }, "name": "HV charge current target"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1611"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_COOL_HV_OUT_T", "path": "Climate", "fmt": { "len": 16, "max": 6280.4, "min": -273.1, "div": 10, "add": -273.1, "unit": "celsius" }, "name": "Coolant temperature after HV battery heat exchanger"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1612"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_COOL_MOTOR_IN_T", "path": "Climate", "fmt": { "len": 16, "max": 6280.4, "min": -273.1, "div": 10, "add": -273.1, "unit": "celsius" }, "name": "Coolant temperature before drive motor"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1613"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_COOL_HX_OUT_T", "path": "Climate", "fmt": { "len": 16, "max": 6280.4, "min": -273.1, "div": 10, "add": -273.1, "unit": "celsius" }, "name": "Coolant temperature after heat exchanger"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1614"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_COOL_PTC_IN_T", "path": "Climate", "fmt": { "len": 16, "max": 6280.4, "min": -273.1, "div": 10, "add": -273.1, "unit": "celsius" }, "name": "Coolant temperature before PTC heater"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1615"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_COOL_PE_IN_T", "path": "Climate", "fmt": { "len": 16, "max": 6280.4, "min": -273.1, "div": 10, "add": -273.1, "unit": "celsius" }, "name": "Coolant temperature before power electronics"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1616"}, "freq": 60,
+  "signals": [
+    {"id": "EUP_DRIVE_PROFILE", "path": "Drivetrain", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Drive profile code"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1618"}, "freq": 120,
+  "signals": [
+    {"id": "EUP_SOC_ABS", "path": "Battery", "fmt": { "len": 16, "max": 655.35, "div": 100, "nullmax": 100.01, "unit": "percent" }, "name": "HV battery charge, absolute"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1B6F"}, "freq": 60,
+  "signals": [
+    {"id": "EUP_MOTOR_TQ_ME", "path": "Drivetrain", "fmt": { "len": 16, "max": 3276.7, "min": -3276.8, "div": 10, "sign": true, "unit": "newtonMeters" }, "name": "Drive motor torque, motor electronics"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "F40D"}, "freq": 0.25,
   "signals": [
@@ -798,6 +960,10 @@
   "signals": [
     {"id": "EUP_HVBAT_SOH", "path": "Battery", "fmt": { "len": 16, "max": 100, "min": -1798.574, "mul": 0.127, "add": -1798.574, "unit": "percent" }, "name": "HV battery health", "suggestedMetric": "stateOfHealth"}
   ]},
+{ "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "74BB"}, "freq": 300,
+  "signals": [
+    {"id": "EUP_HV_INTERLOCK_DET_I", "path": "Battery", "fmt": { "len": 16, "max": 63.9990234375, "div": 1024, "unit": "milliamps" }, "name": "HV interlock detector current"}
+  ]},
 { "hdr": "7E6", "dbg": true, "cmd": {"22": "0308"}, "freq": 0.25,
   "signals": [
     {"id": "EUP_MOTOR_TQ_CALC", "path": "Engine", "fmt": { "len": 16, "max": 2047.937, "min": -2048, "div": 16, "sign": true, "unit": "newtonMeters" }, "name": "Drive motor torque, calculated"}
@@ -973,6 +1139,26 @@
 { "hdr": "7E6", "dbg": true, "cmd": {"22": "F449"}, "freq": 0.25,
   "signals": [
     {"id": "EUP_APP_PE", "path": "Control", "fmt": { "len": 8, "max": 100, "div": 2.55, "unit": "percent" }, "name": "Accelerator pedal position"}
+  ]},
+{ "hdr": "7E6", "rax": "7EE", "dbg": true, "cmd": {"22": "1010"}, "freq": 60,
+  "signals": [
+    {"id": "EUP_MOTOR_I_D", "path": "Drivetrain", "fmt": { "len": 16, "max": 2047.9375, "min": -2048, "div": 16, "sign": true, "unit": "amps" }, "name": "D-axis current"}
+  ]},
+{ "hdr": "7E6", "rax": "7EE", "dbg": true, "cmd": {"22": "1011"}, "freq": 60,
+  "signals": [
+    {"id": "EUP_MOTOR_I_Q", "path": "Drivetrain", "fmt": { "len": 16, "max": 2047.9375, "min": -2048, "div": 16, "sign": true, "unit": "amps" }, "name": "Q-axis current"}
+  ]},
+{ "hdr": "7E6", "rax": "7EE", "dbg": true, "cmd": {"22": "1012"}, "freq": 60,
+  "signals": [
+    {"id": "EUP_MOTOR_I_D_SET", "path": "Drivetrain", "fmt": { "len": 16, "max": 2047.9375, "min": -2048, "div": 16, "sign": true, "unit": "amps" }, "name": "D-axis target current"}
+  ]},
+{ "hdr": "7E6", "rax": "7EE", "dbg": true, "cmd": {"22": "1013"}, "freq": 60,
+  "signals": [
+    {"id": "EUP_MOTOR_I_Q_SET", "path": "Drivetrain", "fmt": { "len": 16, "max": 2047.9375, "min": -2048, "div": 16, "sign": true, "unit": "amps" }, "name": "Q-axis target current"}
+  ]},
+{ "hdr": "7E6", "rax": "7EE", "dbg": true, "cmd": {"22": "465B"}, "freq": 60,
+  "signals": [
+    {"id": "EUP_DCDC_OUT_I", "path": "Battery", "fmt": { "len": 16, "max": 4095.9375, "div": 16, "unit": "amps" }, "name": "DC to DC converter output current"}
   ]}
 ]
 }
