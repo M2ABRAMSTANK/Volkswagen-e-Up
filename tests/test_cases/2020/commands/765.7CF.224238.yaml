@@ -1,0 +1,9 @@
+# Owner trace payloads with CAN padding removed. Test year only.
+command_id: "765.7CF.224238"
+test_cases:
+- expected_values: {EUP_CHG_MGR_I_REQ_RAW: 525}
+  response: "7CF05624238020D"
+- expected_values: {EUP_CHG_MGR_I_REQ_RAW: 523}
+  response: "7CF05624238020B"
+- expected_values: {EUP_CHG_MGR_I_REQ_RAW: 550}
+  response: "7CF056242380226"
