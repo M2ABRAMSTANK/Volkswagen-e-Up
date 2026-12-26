@@ -1,0 +1,5 @@
+# Synthetic decoder example. The test year selects a configuration only.
+command_id: "7E5.7ED.2274BB"
+test_cases:
+- expected_values: {"EUP_HV_INTERLOCK_DET_I": 1.5}
+  response: "7ED056274BB0600"

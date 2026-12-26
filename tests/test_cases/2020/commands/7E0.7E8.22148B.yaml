@@ -1,0 +1,5 @@
+# Synthetic decoder example. The test year selects a configuration only.
+command_id: "7E0.7E8.22148B"
+test_cases:
+- expected_values: {"EUP_DCDC_IN_PWR": 1200}
+  response: "7E80562148B012C"

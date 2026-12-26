@@ -1,0 +1,5 @@
+# Synthetic decoder example. The test year selects a configuration only.
+command_id: "7E0.7E8.221616"
+test_cases:
+- expected_values: {"EUP_DRIVE_PROFILE": 3}
+  response: "7E80462161603"
