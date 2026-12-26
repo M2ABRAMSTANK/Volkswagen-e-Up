@@ -170,6 +170,14 @@
   "signals": [
     {"id": "EUP_LV_AUTO_CHG", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Low voltage automatic charging mode code"}
   ]},
+{ "hdr": "765", "rax": "7CF", "dbg": true, "cmd": {"22": "4237"}, "freq": 60,
+  "signals": [
+    {"id": "EUP_CHG_MGR_I_ACT_RAW", "path": "Battery", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Charge manager current feedback code", "description": "Unscaled two-byte code from charge management. Calibration unverified."}
+  ]},
+{ "hdr": "765", "rax": "7CF", "dbg": true, "cmd": {"22": "4238"}, "freq": 60,
+  "signals": [
+    {"id": "EUP_CHG_MGR_I_REQ_RAW", "path": "Battery", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Charge manager current demand code", "description": "Unscaled two-byte code from charge management. Calibration unverified."}
+  ]},
 { "hdr": "7E0", "dbg": true, "cmd": {"22": "1017"}, "freq": 1,
   "signals": [
     {"id": "EUP_AC_REFRIG_P", "path": "Climate", "fmt": { "len": 16, "max": 13107, "div": 5, "unit": "kilopascal" }, "name": "Air conditioning refrigerant pressure"}
@@ -389,7 +397,8 @@
   ]},
 { "hdr": "7E5", "dbg": true, "cmd": {"22": "1E0F"}, "freq": 1,
   "signals": [
-    {"id": "EUP_HVBAT_T_MIN_NO", "path": "Battery", "fmt": {"bix": 24, "len": 8, "max": 255, "unit": "scalar" }, "name": "HV battery coldest sensor"}
+    {"id": "EUP_HVBAT_T_MIN",    "path": "Battery", "fmt": {           "len": 16, "max": 511.984375, "min": -512, "div": 64, "sign": true, "unit": "celsius" }, "name": "HV battery temperature, minimum"},
+    {"id": "EUP_HVBAT_T_MIN_NO", "path": "Battery", "fmt": {"bix": 24, "len": 8,  "max": 255,                                              "unit": "scalar"  }, "name": "HV battery coldest sensor"}
   ]},
 { "hdr": "7E5", "dbg": true, "cmd": {"22": "1E17"}, "freq": 5,
   "signals": [
