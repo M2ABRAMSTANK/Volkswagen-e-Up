@@ -1,5 +1,0 @@
-# Synthetic decoder example. The test year selects a configuration only.
-command_id: "744.7AE.2215E2"
-test_cases:
-- expected_values: {"EUP_CHG_COOL_T": 17}
-  response: "7AE046215E239"

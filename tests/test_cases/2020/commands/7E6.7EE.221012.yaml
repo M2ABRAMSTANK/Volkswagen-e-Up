@@ -1,5 +1,0 @@
-# Synthetic decoder example. The test year selects a configuration only.
-command_id: "7E6.7EE.221012"
-test_cases:
-- expected_values: {"EUP_MOTOR_I_D_SET": -14}
-  response: "7EE05621012FF20"

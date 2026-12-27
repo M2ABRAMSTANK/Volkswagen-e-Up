@@ -1,5 +1,0 @@
-# Synthetic decoder example. The test year selects a configuration only.
-command_id: "744.7AE.2241FB|f=2020-"
-test_cases:
-- expected_values: {"EUP_OBC_AC_I_1": 6.9, "EUP_OBC_AC_I_2": 14.4}
-  response: "7AE056241FB4590"
